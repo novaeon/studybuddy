@@ -1,0 +1,181 @@
+/* ============================================================================
+   Tokens
+   ========================================================================= */
+:root {
+  --bg: #0f1115;
+  --fg: #e7ecf3;
+  --muted: #8a93a3;
+  --accent: #4ade80;
+  --accent-off: #4b5563;
+  --row: #161a22;
+  --row-hover: #1c2330;
+  --border: #232a36;
+  --danger: #f87171;
+  --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  width: 360px;
+}
+
+/* ============================================================================
+   Layout
+   ========================================================================= */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+section { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+section:last-of-type { border-bottom: none; }
+
+.section-label {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+/* ============================================================================
+   Status indicator
+   ========================================================================= */
+.status { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--accent-off);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.04);
+}
+.dot--on {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent), 0 0 0 2px rgba(74,222,128,0.15);
+}
+.dot--off { background: var(--accent-off); }
+
+/* ============================================================================
+   Title block
+   ========================================================================= */
+.title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+/* ============================================================================
+   Stats rows
+   ========================================================================= */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3px 0;
+}
+.lbl { color: var(--muted); }
+.val { font-family: var(--mono); }
+
+/* ============================================================================
+   Buttons + form controls
+   ========================================================================= */
+button {
+  background: var(--row);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: inherit;
+}
+button:hover:not(:disabled) { background: var(--row-hover); }
+button:disabled { color: var(--muted); cursor: not-allowed; }
+
+#clear-btn { background: transparent; color: var(--danger); padding: 4px 8px; }
+#clear-btn:hover:not(:disabled) { background: rgba(248,113,113,0.08); }
+#clear-btn:disabled { color: var(--muted); }
+
+.controls { display: flex; gap: 6px; margin-bottom: 6px; align-items: stretch; }
+.controls select {
+  flex: 1;
+  min-width: 0;
+  background: var(--row);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 11px;
+  font-family: var(--mono);
+}
+
+/* ============================================================================
+   Scrollable monospace panel — shared by intervals + transcript.
+   ========================================================================= */
+.panel,
+.intervals,
+.transcript {
+  font-family: var(--mono);
+  font-size: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--row);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+.intervals  { white-space: pre; }
+.transcript { white-space: pre-wrap; word-break: break-word; }
+
+.intervals .iv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 1px 0;
+}
+.intervals .iv-row.open { color: var(--accent); }
+.intervals .iv-delta { color: var(--muted); }
+.intervals .empty    { color: var(--muted); }
+
+.transcript .cue { padding: 1px 0; display: flex; gap: 8px; }
+.transcript .cue .ts { color: var(--muted); flex: 0 0 auto; }
+.transcript .cue .tx { flex: 1; min-width: 0; }
+.transcript.empty {
+  font-family: inherit;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.muted-line {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 6px;
+  font-family: var(--mono);
+}
+
+/* ============================================================================
+   Error footer
+   ========================================================================= */
+.error {
+  padding: 10px 12px;
+  color: var(--danger);
+  font-size: 11px;
+  border-top: 1px solid var(--border);
+}
+.hidden { display: none; }

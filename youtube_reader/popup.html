@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="status">
+        <span id="dot" class="dot dot--off"></span>
+        <span id="status-text">…</span>
+      </div>
+      <button id="clear-btn" title="Forget all watched intervals for this video">Clear</button>
+    </header>
+
+    <section id="info">
+      <div id="title" class="title">—</div>
+      <div id="meta" class="meta">—</div>
+    </section>
+
+    <section id="stats">
+      <div class="row"><span class="lbl">Total watched</span><span id="total" class="val">0:00</span></div>
+      <div class="row"><span class="lbl">Unique watched</span><span id="unique" class="val">0:00</span></div>
+      <div class="row"><span class="lbl">Coverage</span><span id="coverage" class="val">—</span></div>
+    </section>
+
+    <section id="intervals-section">
+      <div class="section-label">Intervals</div>
+      <div id="intervals" class="intervals">—</div>
+    </section>
+
+    <section id="transcript-section">
+      <div class="section-label">Watched transcript</div>
+      <div class="controls">
+        <select id="lang-select" disabled><option value="">—</option></select>
+        <button id="fetch-btn">Extract</button>
+        <button id="copy-btn" disabled>Copy</button>
+      </div>
+      <div id="transcript" class="transcript empty">click Extract to fetch captions</div>
+      <div id="transcript-meta" class="muted-line"></div>
+    </section>
+
+    <footer id="error" class="error hidden"></footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

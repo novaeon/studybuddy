@@ -1,0 +1,177 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #1a1d22;
+  color: #e6e8eb;
+  width: 480px;
+  min-width: 480px;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 10px;
+  max-height: 600px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #c8cdd6;
+}
+
+.status {
+  font: 11px ui-monospace, Menlo, Consolas, monospace;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #2a2e36;
+  color: #b8bdc7;
+}
+.status[data-state="active"]      { background: #133a23; color: #79e09c; }
+.status[data-state="inactive"]    { background: #3a1f1f; color: #f08a8a; }
+.status[data-state="unavailable"] { background: #3a3530; color: #d4b072; }
+.status[data-state="loading"]     { background: #2a2e36; color: #b8bdc7; }
+
+.controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+button {
+  font: 12px ui-sans-serif, system-ui, sans-serif;
+  padding: 6px 10px;
+  border: 1px solid #3a3f47;
+  background: #262a30;
+  color: #e6e8eb;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 100ms ease, border-color 100ms ease;
+}
+button:hover:not(:disabled) { background: #2f343c; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button.primary { background: #2962ff; border-color: #2962ff; color: #fff; }
+button.primary:hover:not(:disabled) { background: #1e51d6; }
+button.danger { background: #c62828; border-color: #c62828; color: #fff; }
+button.danger:hover:not(:disabled) { background: #a91f1f; }
+
+.meta {
+  font: 10px ui-monospace, Menlo, Consolas, monospace;
+  color: #888d97;
+  word-break: break-all;
+  min-height: 12px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pill {
+  font: 11px ui-monospace, Menlo, Consolas, monospace;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #262a30;
+}
+.pill.total     { background: #2a2e36; color: #c8cdd6; }
+.pill.p-unread  { background: #e53935; color: #fff; }
+.pill.p-reading { background: #fbc02d; color: #000; }
+.pill.p-read    { background: #43a047; color: #fff; }
+.pill.p-skimmed { background: #fb8c00; color: #fff; }
+
+.word-stats {
+  font-size: 12px;
+  color: #b8bdc7;
+}
+.word-stats strong { color: #79e09c; font-size: 14px; font-weight: 600; }
+.word-stats .muted { color: #888d97; }
+
+.table-wrap {
+  overflow: auto;
+  max-height: 360px;
+  border: 1px solid #2a2e36;
+  border-radius: 6px;
+  background: #15181d;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: #1a1d22;
+  text-align: left;
+  font-weight: 500;
+  color: #888d97;
+  padding: 6px 8px;
+  border-bottom: 1px solid #2a2e36;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  text-transform: lowercase;
+  z-index: 1;
+}
+tbody td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #1f2228;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  vertical-align: top;
+}
+tbody tr {
+  cursor: pointer;
+  transition: background 60ms ease;
+}
+tbody tr:hover { background: #232830; }
+
+.col-idx     { width: 28px;  text-align: right; color: #6c727b; }
+.col-state   { width: 80px;  font-weight: 600; }
+.col-num     { width: 56px;  text-align: right; color: #b8bdc7; }
+.col-preview { color: #c8cdd6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.dot-unread  { background: #e53935; }
+.dot-reading { background: #fbc02d; }
+.dot-read    { background: #43a047; }
+.dot-skimmed { background: #fb8c00; }
+
+.row.state-unread  .col-state { color: #ef5350; }
+.row.state-reading .col-state { color: #fdd835; }
+.row.state-read    .col-state { color: #66bb6a; }
+.row.state-skimmed .col-state { color: #ffa726; }
+
+.hint {
+  font-size: 11px;
+  color: #888d97;
+  line-height: 1.4;
+}
+.hint kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font: 10px ui-monospace, Menlo, Consolas, monospace;
+  background: #262a30;
+  border: 1px solid #3a3f47;
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  color: #c8cdd6;
+}

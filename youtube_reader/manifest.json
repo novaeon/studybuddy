@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Watched-Intervals Tracker",
+  "version": "1.0.0",
+  "description": "Diagnostic tracker for which portions of a YouTube video you have actually watched, accounting for seeks, pauses, tab-switches, and playback speed.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Watched Intervals"
+  }
+}

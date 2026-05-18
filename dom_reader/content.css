@@ -1,0 +1,81 @@
+/* ============================================================
+   Web Reading Block Tracker — diagnostic visualization
+   ------------------------------------------------------------
+   - Uses `outline` to draw a full bounding box around each
+     tracked block. Outline is painted outside the border-box
+     and does NOT affect layout, so it's safe on any element
+     (including table cells, flex/grid items, inline-block).
+   - Badge is absolutely positioned outside the block to the
+     right ( transform: translate(100%, 0) ) so it doesn't
+     overlap content. The block gets position: relative inline
+     only if it was static.
+   ============================================================ */
+
+.bt-tracked {
+  /* fallback / default color if no state class is set yet */
+  outline: 2px solid #888;
+  outline-offset: 0;
+  transition: outline-color 120ms ease;
+}
+
+.bt-tracked.bt-state-unread  { outline-color: #e53935; }
+.bt-tracked.bt-state-reading { outline-color: #fbc02d; }
+.bt-tracked.bt-state-read    { outline-color: #43a047; }
+.bt-tracked.bt-state-skimmed { outline-color: #fb8c00; }
+
+/* The badge sits in the right margin of the block. */
+.bt-tracked > .bt-badge {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  transform: translate(100%, 0) !important;
+  font: 11px ui-monospace, Menlo, Consolas, "Courier New", monospace !important;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  padding: 2px 6px !important;
+  border-radius: 0 4px 4px 0 !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  z-index: 2147483646 !important;
+  line-height: 1.3 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  box-sizing: border-box !important;
+  display: inline-block !important;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bt-tracked.bt-state-unread  > .bt-badge { background: #e53935; color: #fff; }
+.bt-tracked.bt-state-reading > .bt-badge { background: #fbc02d; color: #000; }
+.bt-tracked.bt-state-read    > .bt-badge { background: #43a047; color: #fff; }
+.bt-tracked.bt-state-skimmed > .bt-badge { background: #fb8c00; color: #fff; }
+
+/* Visualization toggled off via Alt+Shift+R. Tracking continues. */
+html.bt-viz-off .bt-tracked {
+  outline: none !important;
+}
+html.bt-viz-off .bt-tracked > .bt-badge {
+  display: none !important;
+}
+
+/* Flash highlight when a row is clicked in the popup.
+   Uses box-shadow so the state-colored outline stays put. */
+.bt-tracked.bt-flash {
+  animation: bt-flash 1s ease-in-out;
+}
+@keyframes bt-flash {
+  0%   { box-shadow: 0 0 0 0   rgba(41, 98, 255, 0); }
+  15%  { box-shadow: 0 0 0 6px rgba(41, 98, 255, 0.85); }
+  60%  { box-shadow: 0 0 0 6px rgba(41, 98, 255, 0.85); }
+  100% { box-shadow: 0 0 0 0   rgba(41, 98, 255, 0); }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Block Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="root">
+    <header>
+      <h1>Block Tracker</h1>
+      <div id="status" class="status" data-state="loading">loading…</div>
+    </header>
+
+    <div class="controls">
+      <button id="btn-toggle" class="primary" type="button">Start session</button>
+      <button id="btn-rescan"  type="button">Re-scan blocks</button>
+      <button id="btn-clear"   type="button">Clear data for URL</button>
+    </div>
+
+    <div id="meta"       class="meta"></div>
+    <div id="stats"      class="stats"></div>
+    <div id="word-stats" class="word-stats"></div>
+
+    <div class="table-wrap">
+      <table id="blocks-table">
+        <thead>
+          <tr>
+            <th class="col-idx">#</th>
+            <th class="col-state">state</th>
+            <th class="col-num">dwell</th>
+            <th class="col-num">threshold</th>
+            <th class="col-num">words</th>
+            <th class="col-preview">preview</th>
+          </tr>
+        </thead>
+        <tbody id="blocks-tbody"></tbody>
+      </table>
+    </div>
+
+    <div id="hint" class="hint">
+      Tip: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> toggles the on-page visualization
+      while keeping tracking running. Click any row to scroll to that block.
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

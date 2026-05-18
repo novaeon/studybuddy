@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Web Reading Block Tracker",
+  "version": "1.0.0",
+  "description": "Diagnostic tool that tracks and visualizes which text blocks on a webpage have actually been read.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Web Reading Block Tracker"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
